@@ -8,7 +8,6 @@ type Props = { messages: Messages };
 
 const { messages } = Astro.props;
 const titleWords = messages.hero.title.split(" ");
-const accessHref = `mailto:${siteConfig.accessEmail}?subject=${encodeURIComponent(messages.common.requestAccessSubject)}`;
 ---
 
 <section id="hero" class="relative">
@@ -48,7 +47,7 @@ const accessHref = `mailto:${siteConfig.accessEmail}?subject=${encodeURIComponen
       class="flex flex-col gap-3 transition-[opacity,translate] delay-150 duration-300 ease-out starting:translate-y-2 starting:opacity-0 sm:flex-row"
     >
       <Button href={siteConfig.loginUrl} size="lg">{messages.common.login}</Button>
-      <Button href={accessHref} size="lg" variant="outline">{messages.common.requestAccess}</Button>
+      <Button href={siteConfig.registerUrl} size="lg" variant="outline">{messages.common.requestAccess}</Button>
     </div>
   </HeroScene>
   <span id="hero-end" class="sr-only"></span>

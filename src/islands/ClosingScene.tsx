@@ -7,7 +7,7 @@ import type { Messages } from "@/i18n";
 type ClosingSceneProps = {
   messages: Messages;
   loginUrl: string;
-  accessHref: string;
+  registerUrl: string;
 };
 
 function WordRise({ word, progress, start, span }: { word: string; progress: MotionValue<number>; start: number; span: number }) {
@@ -78,7 +78,7 @@ function Magnetic({ children }: { children: ReactNode }) {
   );
 }
 
-export default function ClosingScene({ messages, loginUrl, accessHref }: ClosingSceneProps) {
+export default function ClosingScene({ messages, loginUrl, registerUrl }: ClosingSceneProps) {
   const trackRef = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion() ?? false;
   const [live, setLive] = useState(false);
@@ -171,7 +171,7 @@ export default function ClosingScene({ messages, loginUrl, accessHref }: Closing
                   </Magnetic>
                   <Magnetic>
                     <a
-                      href={accessHref}
+                      href={registerUrl}
                       className="inline-flex h-13 items-center justify-center gap-2 rounded-md border border-white/30 bg-white/10 px-6 text-base font-semibold whitespace-nowrap text-white backdrop-blur-md transition-[transform,background-color] duration-150 ease-out hover:bg-white/20 active:scale-97"
                     >
                       {messages.common.requestAccess}

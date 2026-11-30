@@ -6,7 +6,6 @@
   "common": {
     "login": "Iniciar sesión",
     "requestAccess": "Solicitar acceso",
-    "requestAccessSubject": "Solicitar acceso a Member+",
     "skipToContent": "Saltar al contenido",
     "language": "Idioma",
     "home": "Member+, ir al inicio",
@@ -147,22 +146,37 @@
   },
   "plans": {
     "title": "Planes",
-    "lead": "Descripción general de los planes.",
-    "placeholder": {
-      "name": "Nombre del plan",
-      "price": "—",
-      "period": "—",
-      "description": "Descripción del plan.",
-      "feature1": "Característica 1",
-      "feature2": "Característica 2",
-      "feature3": "Característica 3",
-      "cta": "Texto del botón",
-      "featured": "Destacado"
+    "lead": "Elige el plan según el tamaño de tu negocio.",
+    "period": "MXN al mes",
+    "trial": "{count} días de prueba",
+    "cta": "Elegir plan {plan}",
+    "note": "El pago es simulado: no se hace ningún cobro.",
+    "items": {
+      "free": {
+        "name": "Gratis",
+        "description": "Para empezar con tus primeras tarjetas."
+      },
+      "counter": {
+        "name": "Mostrador",
+        "description": "Para un mostrador con más clientes."
+      },
+      "business": {
+        "name": "Negocio",
+        "description": "Para un negocio con equipo y más movimiento."
+      }
+    },
+    "features": {
+      "customers": "Hasta {count} clientes",
+      "users": "Hasta {count} usuarios",
+      "history": "Historial de movimientos de {count} días",
+      "historyFull": "Historial completo de movimientos",
+      "images": "Logo y fotos de clientes",
+      "exports": "Exportar movimientos"
     }
   },
   "closing": {
     "title": "Que cada cliente se sienta reconocido",
-    "body": "Pide acceso y empieza con tu primera tarjeta.",
+    "body": "Crea tu cuenta y empieza con tu primera tarjeta.",
     "giantOne": "Reconocido.",
     "giantTwo": "Rápido."
   },

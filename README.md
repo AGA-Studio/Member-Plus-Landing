@@ -33,7 +33,7 @@
 
 Member+ es una plataforma SaaS donde cada negocio administra sus clientes, tarjetas de membresía por
 nivel y compras con descuento, puntos y cashback. Esta landing es la cara pública: presenta el producto
-y manda al visitante a **iniciar sesión** o a **solicitar acceso**.
+y manda al visitante a **iniciar sesión** o a **crear su cuenta**.
 
 Es un sitio **100 % estático**: Astro compila HTML, CSS y JavaScript, y nginx sirve el resultado. Aquí
 solo hay texto, componentes y capturas; los datos y la sesión viven en la app
@@ -46,7 +46,7 @@ Dos reglas que atraviesan el repositorio:
   que atiende `/`, `/privacidad`, `/terminos`, `/en*`, `/_astro/*`, `/screens/*`, `/robots.txt`,
   `/sitemap.xml` y los íconos. `/login`, `/panel`, `/caja` y el resto son del frontend de Next; el
   reparto lo hace el proxy de Coolify, no el código.
-- **Se afirma solo lo que el producto hace hoy.** Sin precios, sin testimonios, sin cifras de clientes:
+- **Se afirma solo lo que el producto hace hoy.** Precios solo los del catálogo, sin testimonios ni cifras de clientes:
   todos los negocios y personas de la página son ficticios. Los límites de lo que se puede decir están
   en [`PRODUCT.md`](PRODUCT.md) y no son sugerencias.
 
@@ -72,8 +72,8 @@ npm ci
 npm run dev
 ```
 
-Abre <http://localhost:4321>. No hace falta `.env` ni tener la app levantada: los botones de acceso
-salen por `mailto:` y el enlace de sesión apunta al dominio real (`src/config/site.ts`).
+Abre <http://localhost:4321>. No hace falta `.env` ni tener la app levantada: los enlaces de registro
+y de sesión apuntan al dominio real (`src/config/site.ts`).
 
 Para levantar el API simulado que usa el frontend del producto (negocios y clientes ficticios en el
 puerto 8000), en otra terminal:
@@ -128,7 +128,7 @@ src/product/         la pantalla de caja, portada para mostrarla en la landing
 src/product/lib/     cálculo de descuento, puntos y cashback
 src/i18n/            es.json y en.json; es.json es la fuente de los tipos
 src/styles/          tokens, tipografía y utilidades (global.css)
-src/config/          enlaces externos: login y correos de acceso, contacto y soporte
+src/config/          enlaces externos: login, registro y correos de contacto y soporte
 src/lib/             rutas legales, formato, QR, scroll y utilidades de UI
 docs/                DEPLOY.md y la captura de portada de este README
 tools/               mock-api, capturas de pantalla y comparación de fidelidad (no se publica)
@@ -140,8 +140,7 @@ reference/           BRAND.md y globals.css de la app, como referencia de marca
 
 Tres archivos mandan sobre lo que se ve, y no se improvisa:
 
-- [`PRODUCT.md`](PRODUCT.md) — a quién le habla la página, qué se puede afirmar y **qué no** (planes y
-  precios, pagos en línea, app móvil, sucursales, reconocimiento facial).
+- [`PRODUCT.md`](PRODUCT.md) — a quién le habla la página, qué se puede afirmar y **qué no** (pagos en línea, app móvil, sucursales, reconocimiento facial).
 - [`DESIGN.md`](DESIGN.md) y `src/styles/global.css` — tokens de color, tipografía, radios, sombras y
   las excepciones de movimiento. Tema claro por omisión; el oscuro solo con `data-theme="dark"`.
 - `reference/` — la marca de la app tal como está en el frontend, para copiar un token en vez de
@@ -149,8 +148,8 @@ Tres archivos mandan sobre lo que se ve, y no se improvisa:
 
 Todo el texto visible vive en `src/i18n/es.json` y `src/i18n/en.json`. `es.json` define el tipo
 `Messages`, así que una llave que exista en un idioma y falte en el otro rompe `npm run typecheck`.
-La sección de planes es un **marcador**: no hay precios ni nombres de plan todavía, y esa decisión
-sigue abierta en la wiki.
+Los planes salen de `src/data/plans.ts`, copia del catálogo del API (`GET /api/v1/plan/list`): si un
+precio o un límite cambia allá, se cambia aquí. Mostrador está programado con `hidden: true`.
 
 ## Herramientas
 

@@ -22,7 +22,7 @@ Essence: "Cada cliente reconocido, cada cobro rápido." (Every customer recogniz
 
 ## Positioning
 
-The page presents the product as it works today and makes no claims about pricing, customers or scale.
+The page presents the product as it works today, shows the public plan catalog and makes no claims about customers or scale.
 
 ## Voice
 
@@ -30,8 +30,8 @@ Spanish (Mexico) by default with English at `/en/`. Second person informal ("tú
 
 ## Constraints
 
-- Only claim what the product does today: customer search and filters, customer profile, membership signup, renewal and cancellation, editable tiers, movements with CSV export, cashier with QR reading and receipt, public digital card with Google Wallet, isolation between businesses, platform panel, Spanish and English.
-- Do not mention or imply: plans or prices (the plans section is a placeholder), online payments, public business signup, a mobile app, inventory, point redemption, branches, advanced reports, facial recognition.
+- Only claim what the product does today: customer search and filters, customer profile, membership signup, renewal and cancellation, editable tiers, movements with CSV export, cashier with QR reading and receipt, public digital card with Google Wallet, isolation between businesses, platform panel, Spanish and English, public business sign-up, and the public plans with their limits (`src/data/plans.ts`).
+- Do not mention or imply: hidden plans (Counter stays `hidden: true`), real online payments (the sign-up payment is simulated and the page says so), a mobile app, inventory, point redemption, branches, advanced reports, facial recognition.
 - No testimonials, customer counts or customer logos. All businesses and people shown are fictional.
 - Works offline: no CDNs, remote fonts, analytics or third-party images at runtime.
 

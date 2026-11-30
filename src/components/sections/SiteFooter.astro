@@ -11,7 +11,6 @@ const otherLocale: Locale = locale === "es" ? "en" : "es";
 const footer = messages.footer;
 const year = new Date().getFullYear();
 const mail = (address: string, subject: string) => `mailto:${address}?subject=${encodeURIComponent(subject)}`;
-const accessHref = mail(siteConfig.accessEmail, messages.common.requestAccessSubject);
 
 const legalLinks = [
   { href: legalPaths.privacy[locale], label: footer.privacy },
@@ -19,7 +18,7 @@ const legalLinks = [
 ];
 const accountLinks = [
   { href: siteConfig.loginUrl, label: messages.common.login },
-  { href: accessHref, label: messages.common.requestAccess },
+  { href: siteConfig.registerUrl, label: messages.common.requestAccess },
 ];
 
 const linkClass =

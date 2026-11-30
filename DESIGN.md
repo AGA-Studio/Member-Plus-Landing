@@ -29,4 +29,4 @@ Radius: buttons and fields `rounded-md`, cards `rounded-lg`, membership card `ro
 
 ## Components
 
-Button (primary, outline), membership card (4 tiers, sizes md and sm), device frame, window frame, glass cards, tab list for sample businesses, purchase breakdown, plan cards (placeholders).
+Button (primary, outline), membership card (4 tiers, sizes md and sm), device frame, window frame, glass cards, tab list for sample businesses, purchase breakdown, plan cards.
