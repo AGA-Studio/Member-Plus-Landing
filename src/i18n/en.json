@@ -6,7 +6,6 @@
   "common": {
     "login": "Log in",
     "requestAccess": "Request access",
-    "requestAccessSubject": "Request access to Member+",
     "skipToContent": "Skip to content",
     "language": "Language",
     "home": "Member+, go to home",
@@ -147,22 +146,37 @@
   },
   "plans": {
     "title": "Plans",
-    "lead": "General description of the plans.",
-    "placeholder": {
-      "name": "Plan name",
-      "price": "—",
-      "period": "—",
-      "description": "Plan description.",
-      "feature1": "Feature 1",
-      "feature2": "Feature 2",
-      "feature3": "Feature 3",
-      "cta": "Button text",
-      "featured": "Featured"
+    "lead": "Choose the plan that fits the size of your business.",
+    "period": "MXN per month",
+    "trial": "{count}-day trial",
+    "cta": "Choose the {plan} plan",
+    "note": "Payment is simulated: nothing is charged.",
+    "items": {
+      "free": {
+        "name": "Free",
+        "description": "To start with your first cards."
+      },
+      "counter": {
+        "name": "Counter",
+        "description": "For a counter with more customers."
+      },
+      "business": {
+        "name": "Business",
+        "description": "For a business with a team and more activity."
+      }
+    },
+    "features": {
+      "customers": "Up to {count} customers",
+      "users": "Up to {count} users",
+      "history": "{count} days of transaction history",
+      "historyFull": "Full transaction history",
+      "images": "Logo and customer photos",
+      "exports": "Export transactions"
     }
   },
   "closing": {
     "title": "Make every customer feel recognized",
-    "body": "Request access and start with your first card.",
+    "body": "Create your account and start with your first card.",
     "giantOne": "Recognized.",
     "giantTwo": "Fast."
   },

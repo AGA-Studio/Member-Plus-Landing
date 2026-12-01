@@ -10,8 +10,6 @@ const { locale, messages, homeHref, languageHref } = Astro.props;
 const home = homeHref ?? "";
 const otherLocale: Locale = locale === "es" ? "en" : "es";
 
-const accessHref = `mailto:${siteConfig.accessEmail}?subject=${encodeURIComponent(messages.common.requestAccessSubject)}`;
-
 const links = [
   { href: `${home}#how`, label: messages.nav.how },
   { href: `${home}#business`, label: messages.nav.business },
@@ -64,7 +62,7 @@ const menuLinkClass =
         {languageNames[otherLocale]}
       </a>
       <a href={siteConfig.loginUrl} class={`hidden lg:flex ${ghostClass}`}>{messages.common.login}</a>
-      <Button href={accessHref} class="rounded-full">{messages.common.getAccess}</Button>
+      <Button href={siteConfig.registerUrl} class="rounded-full">{messages.common.getAccess}</Button>
       <button
         type="button"
         popovertarget="mobile-menu"

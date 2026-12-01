@@ -1,6 +1,6 @@
 export const siteConfig = {
   loginUrl: "https://memberplus.neyzt.org/login",
-  accessEmail: "acceso@memberplus.invalid",
+  registerUrl: "https://memberplus.neyzt.org/registro",
   contactEmail: "contacto@memberplus.invalid",
   supportEmail: "soporte@memberplus.invalid",
 } as const;
