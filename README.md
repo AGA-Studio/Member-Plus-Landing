@@ -16,7 +16,7 @@
 <p align="center">
   <a href="https://github.com/AGA-Studio/Member-Plus-Landing/actions/workflows/ci.yml"><img src="https://github.com/AGA-Studio/Member-Plus-Landing/actions/workflows/ci.yml/badge.svg?branch=main" alt="Estado del CI"></a>
   <a href="docs/DEPLOY.md"><img src="https://img.shields.io/badge/imagen-ghcr.io-2496ED?logo=docker&logoColor=white" alt="Imagen en GHCR"></a>
-  <a href=".github/workflows/ci.yml"><img src="https://img.shields.io/badge/checks-3%20en%20cada%20PR-0062f2" alt="Tres checks en cada PR"></a>
+  <a href=".github/workflows/ci.yml"><img src="https://img.shields.io/badge/checks-3%20obligatorios-0062f2" alt="Tres checks obligatorios"></a>
   <img src="https://img.shields.io/badge/i18n-es%20%7C%20en-5a6881" alt="Idiomas: español e inglés">
   <br>
   <a href="https://astro.build"><img src="https://img.shields.io/badge/Astro-7.4-FF5D01?logo=astro&logoColor=white" alt="Astro 7.4"></a>
@@ -182,10 +182,12 @@ logos —el nombre no cambia— y devuelve 404, no un fallback, cuando un archiv
 webhook de Coolify. Los tags son `sha-<7>` (inmutable, para fijar y revertir), `main`, la versión en los
 `v*` y `latest` (móvil, solo en `main`).
 
-En Coolify el dominio de la landing **no** va en el campo *Domains*: se declaran labels con un router de
+En Coolify el reparto del host **no** sale del campo *Domains*: se declaran labels con un router de
 prioridad alta y la lista exacta de rutas, para no empatar con el router del frontend y depender del
-orden en que Traefik carga los contenedores. La landing se indexa; el frontend lleva `X-Robots-Tag` en
-su proxy, así que `/login` y `/panel` quedan fuera del índice sin tocar código.
+orden en que Traefik carga los contenedores. Ese campo sí lleva el dominio, porque Coolify deriva de
+ahí el host de las previews por PR; el proxy de producción no lo usa mientras *Readonly labels* siga
+apagado. La landing se indexa; el frontend lleva `X-Robots-Tag` en su proxy, así que `/login` y `/panel`
+quedan fuera del índice sin tocar código.
 
 | Ruta del host | La atiende |
 |---|---|
@@ -208,6 +210,10 @@ Configuración completa, verificación con `curl` y rollback en [`docs/DEPLOY.md
 `main` es la única rama: trabajo en `feature/<nombre>`, PR a `main` y merge del equipo. El CI corre
 `typecheck`, `build` y `docker` en cada PR; `docker` construye la imagen —sin publicarla— para que un
 `Dockerfile` o un `nginx.conf` roto se vea antes del merge.
+
+Cada PR publica además una **preview navegable** en `https://<n>-landing.neyzt.org` (`preview.yml`):
+construye la imagen con `SITE_URL` del host de la preview, la sube como `pr-<n>` y le pide el despliegue
+a Coolify; al cerrar el PR la borra. Los detalles, en [`docs/DEPLOY.md`](docs/DEPLOY.md#previews-por-pr).
 
 ¿Encontraste un bug o tienes una idea? → [Issues de este repo](https://github.com/AGA-Studio/Member-Plus-Landing/issues). El trabajo planificado por hitos vive en el [tablero Final 9no](https://kan.neyzt.org/member-plus/final-9no) y las decisiones, en la [wiki](https://wiki.neyzt.org).
 
