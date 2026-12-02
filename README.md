@@ -149,7 +149,9 @@ Tres archivos mandan sobre lo que se ve, y no se improvisa:
 Todo el texto visible vive en `src/i18n/es.json` y `src/i18n/en.json`. `es.json` define el tipo
 `Messages`, así que una llave que exista en un idioma y falte en el otro rompe `npm run typecheck`.
 Los planes salen de `src/data/plans.ts`, copia del catálogo del API (`GET /api/v1/plan/list`): si un
-precio o un límite cambia allá, se cambia aquí. Mostrador está programado con `hidden: true`.
+precio o un límite cambia allá, se cambia aquí. Cualquier plan público se puede comprar desde el
+registro, así que los tres se muestran; `hidden` queda para dejar uno fuera sin borrarlo (hoy
+ninguno) y no existe para el plan oculto del API (`Cadena`), que no se ofrece al público.
 
 ## Herramientas
 
