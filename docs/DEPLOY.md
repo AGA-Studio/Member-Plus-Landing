@@ -54,6 +54,22 @@ indexa. La app del frontend sí lo lleva (Coolify → *Search Engine Indexing*
 encendido), de modo que `/login`, `/panel`, `/caja` y `/tarjeta/*` quedan fuera
 del índice sin tocar el código.
 
+## Qué hace el pipeline al mergear a `main`
+
+`image.yml` publica los tags `sha-<7>`, `main` y `latest`, y después llama al webhook de la app, que
+apunta al tag móvil `latest`. Antes del webhook, el run comprueba que `latest` ya resuelve al digest
+recién publicado: el pull de Coolify ocurre 1–2 s después del push y, si el registro todavía no sirve
+todos los manifiestos del índice, **Coolify no falla el deployment** —usa la imagen que ya tiene en el
+servidor y lo reporta como exitoso, con el sitio en la versión anterior (issue #10). Por eso el build
+va sin atestación de procedencia y el paso de verificación corta el run en vez de pedir un deploy que
+serviría la imagen vieja.
+
+Qué commit está sirviendo el sitio:
+
+```bash
+docker inspect <contenedor> --format '{{index .Config.Labels "org.opencontainers.image.revision"}}'
+```
+
 ## Verificación
 
 ```bash

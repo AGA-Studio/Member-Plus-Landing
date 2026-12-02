@@ -53,6 +53,7 @@ jobs:
             type=raw,value=latest,enable={{is_default_branch}}
 
       - name: Construir y publicar
+        id: build
         uses: docker/build-push-action@v7
         with:
           context: .
@@ -64,6 +65,34 @@ jobs:
             SITE_URL=${{ env.SITE_URL }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
+          # Sin atestación de procedencia: con ella, el índice publicaba además
+          # un manifiesto aparte que GHCR deja resoluble unos segundos después
+          # que el tag. Coolify resuelve el índice completo al hacer `pull`, y
+          # si el deploy llegaba en esa ventana el pull fallaba (issue #10).
+          provenance: false
+
+      # El webhook se dispara 1-2 s después del push, y Coolify no falla el
+      # deployment cuando el pull no resuelve: se queda con la imagen que ya
+      # tenía en el servidor y lo reporta como exitoso (sitio viejo, run verde,
+      # issue #10). Antes de pedir el deploy se comprueba que el tag móvil ya
+      # apunta al digest que se acaba de publicar.
+      - name: Confirmar que el tag publicado ya se sirve
+        if: github.ref == 'refs/heads/main'
+        env:
+          DIGEST: ${{ steps.build.outputs.digest }}
+        run: |
+          ref="${REGISTRY}/${IMAGE_NAME}:latest"
+          for intento in $(seq 1 10); do
+            actual=$(docker buildx imagetools inspect "$ref" --format '{{.Manifest.Digest}}' 2>/dev/null || true)
+            if [ "$actual" = "$DIGEST" ]; then
+              echo "latest ya apunta a $DIGEST (intento $intento)."
+              exit 0
+            fi
+            echo "Intento $intento: latest=${actual:-sin respuesta}, esperado=$DIGEST. Espero 3 s."
+            sleep 3
+          done
+          echo "::error::latest no quedó apuntando a $DIGEST; no se pide el deploy."
+          exit 1
 
       # Mergear a main DESPLIEGA: la app de Coolify apunta al tag movil
       # `latest`, así que se le avisa con su webhook de deploy. Solo en `main`:
