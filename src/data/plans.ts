@@ -53,7 +53,7 @@ const catalog: readonly PlanDefinition[] = [
     exports: true,
     trialDays: 0,
     featured: false,
-    hidden: true,
+    hidden: false,
   },
   {
     key: "business",
