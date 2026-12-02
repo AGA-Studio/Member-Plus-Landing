@@ -81,9 +81,13 @@ jobs:
         env:
           DIGEST: ${{ steps.build.outputs.digest }}
         run: |
-          ref="${REGISTRY}/${IMAGE_NAME}:latest"
+          # GHCR nombra los paquetes en minúsculas y `${{ github.repository }}` trae
+          # mayúsculas (AGA-Studio/Member-Plus-Landing): `imagetools` rechaza esa
+          # referencia con «repository name must be lowercase», el error se tragaba
+          # y el paso leía «sin respuesta» los diez intentos (issue #14).
+          ref="${REGISTRY}/$(echo "$IMAGE_NAME" | tr '[:upper:]' '[:lower:]'):latest"
           for intento in $(seq 1 10); do
-            actual=$(docker buildx imagetools inspect "$ref" --format '{{.Manifest.Digest}}' 2>/dev/null || true)
+            actual=$(docker buildx imagetools inspect "$ref" --format '{{.Manifest.Digest}}' 2>&1 || true)
             if [ "$actual" = "$DIGEST" ]; then
               echo "latest ya apunta a $DIGEST (intento $intento)."
               exit 0
